@@ -83,9 +83,9 @@ let i=0;setInterval(()=>{if(document.hidden)return;E[i].classList.remove('on');i
 /* profissionais: resumo da trajetória ao clicar no card */
 (()=>{const B=CFG.bios,m=document.createElement('div');m.className='pm';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
 m.innerHTML='<div class="pb"><button class="px" aria-label="Fechar">×</button><div class="pt"></div></div>';document.body.append(m);
-const t=m.querySelector('.pt'),x=m.querySelector('.px'),close=()=>{m.hidden=true;document.body.style.overflow=''},
-open=k=>{const b=B[k];t.innerHTML='<div class="role">'+b.role+'</div><h3>'+b.nome+'</h3>'+b.p.map(v=>'<p>'+v+'</p>').join('')+(b.dest.length?'<ul>'+b.dest.map(v=>'<li>'+v+'</li>').join('')+'</ul>':'');m.hidden=false;document.body.style.overflow='hidden';x.focus()};
-document.querySelectorAll('[data-bio]').forEach(a=>{a.tabIndex=0;a.setAttribute('role','button');a.onclick=()=>open(a.dataset.bio);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(a.dataset.bio)}}});
+const t=m.querySelector('.pt'),x=m.querySelector('.px'),close=()=>{if(m.hidden||m.classList.contains('out'))return;m.classList.add('out');setTimeout(()=>{m.hidden=true;m.classList.remove('out');document.body.style.overflow=''},200)},
+open=(k,a)=>{const b=B[k];t.innerHTML='<div class="role">'+b.role+'</div><h3>'+b.nome+'</h3>'+b.p.map(v=>'<p>'+v+'</p>').join('')+(b.dest.length?'<ul>'+b.dest.map(v=>'<li>'+v+'</li>').join('')+'</ul>':'');m.hidden=false;const p=m.firstChild.getBoundingClientRect(),r=a.getBoundingClientRect();m.firstChild.style.setProperty('--ox',r.left+r.width/2-p.left+'px');m.firstChild.style.setProperty('--oy',r.top+r.height/2-p.top+'px');document.body.style.overflow='hidden';x.focus()};
+document.querySelectorAll('[data-bio]').forEach(a=>{a.tabIndex=0;a.setAttribute('role','button');a.onclick=()=>open(a.dataset.bio,a);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(a.dataset.bio,a)}}});
 m.onclick=e=>{if(e.target===m||e.target===x)close()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()})})();
 if(CFG.evento)slides(CFG.evento.fotos,$('#evBg'));
 /* galeria + lightbox */
@@ -99,8 +99,10 @@ else $('#route').href='https://www.google.com/maps/search/?api=1&query='+encodeU
 /* header + menu */
 const hd=$('#hd'),nav=$('#nav'),hb=$('#hb');
 const sc=()=>hd.classList.toggle('s',scrollY>40);sc();addEventListener('scroll',sc,{passive:true});
-hb.onclick=()=>{const o=nav.classList.toggle('o');hb.setAttribute('aria-expanded',o);hb.textContent=o?'✕':'☰'};
-nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('o');hb.textContent='☰';hb.setAttribute('aria-expanded',false)});
+const scrim=document.createElement('div');scrim.className='scrim';document.body.append(scrim);
+const shut=()=>{nav.classList.remove('o');scrim.classList.remove('o');hb.textContent='☰';hb.setAttribute('aria-expanded',false)};
+hb.onclick=()=>{const o=nav.classList.toggle('o');scrim.classList.toggle('o',o);hb.setAttribute('aria-expanded',o);hb.textContent=o?'✕':'☰'};
+nav.querySelectorAll('a').forEach(a=>a.onclick=shut);scrim.onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
