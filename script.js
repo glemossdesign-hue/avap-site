@@ -100,8 +100,9 @@ else $('#route').href='https://www.google.com/maps/search/?api=1&query='+encodeU
 const hd=$('#hd'),nav=$('#nav'),hb=$('#hb');
 const sc=()=>hd.classList.toggle('s',scrollY>40);sc();addEventListener('scroll',sc,{passive:true});
 const scrim=document.createElement('div');scrim.className='scrim';document.body.append(scrim);
-const shut=()=>{nav.classList.remove('o');scrim.classList.remove('o');hb.textContent='☰';hb.setAttribute('aria-expanded',false)};
-hb.onclick=()=>{const o=nav.classList.toggle('o');scrim.classList.toggle('o',o);hb.setAttribute('aria-expanded',o);hb.textContent=o?'✕':'☰'};
+const ICO_MENU=hb.innerHTML,ICO_X='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const shut=()=>{nav.classList.remove('o');scrim.classList.remove('o');hb.innerHTML=ICO_MENU;hb.setAttribute('aria-expanded',false)};
+hb.onclick=()=>{const o=nav.classList.toggle('o');scrim.classList.toggle('o',o);hb.setAttribute('aria-expanded',o);hb.innerHTML=o?ICO_X:ICO_MENU};
 nav.querySelectorAll('a').forEach(a=>a.onclick=shut);scrim.onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});

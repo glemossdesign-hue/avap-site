@@ -170,7 +170,7 @@ header .hb{position:relative;z-index:2}
 .pc .cl{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.82rem;color:#4b5650}
 .pc .cl small{flex-basis:100%;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem;color:#5b6760}
 .pc .cc{display:inline-flex;align-items:center;gap:6px}.pc .cc i{width:14px;height:14px;border-radius:50%;border:1.5px solid #bcc7c0}
-@media (max-width:1500px){.hb{display:block}.hdcta{margin-left:auto}
+@media (max-width:1099px){.hb{display:block}.hdcta{margin-left:auto}
 nav{position:fixed;inset:0 0 0 auto;width:min(300px,80vw);background:#07180f;padding:calc(106px + env(safe-area-inset-top,0px)) 28px 28px;transform:translateX(100%);transition:transform .3s;z-index:-1;overflow-y:auto}
 nav.o{transform:none}nav ul{flex-direction:column;gap:6px}nav a{font-size:1.05rem;display:block;padding:10px 0}header .hb{position:relative;z-index:2}}
 .btn.mail{background:transparent;color:var(--g2);border-color:var(--g2)}.btn.mail:hover{background:var(--g2);color:#fff}
@@ -273,7 +273,7 @@ header.s::before{background:rgba(7,24,15,.58);-webkit-backdrop-filter:blur(22px)
 .hn{background:rgba(7,24,15,.5);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border-top-color:rgba(255,255,255,.3);box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .hn .nt-card{background:rgba(0,0,0,.2)}.hn .nt-card p{color:#e6efe9;font-weight:500}
 .scrim{position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s var(--out)}.scrim.o{opacity:1;pointer-events:auto}
-@media (max-width:1500px){nav{background:rgba(7,24,15,.72);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);transition:transform .5s var(--spring),box-shadow .5s;box-shadow:none}nav.o{box-shadow:-20px 0 60px rgba(0,0,0,.35)}}
+@media (max-width:1099px){nav{background:rgba(7,24,15,.72);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);transition:transform .5s var(--spring),box-shadow .5s;box-shadow:none}nav.o{box-shadow:-20px 0 60px rgba(0,0,0,.35)}}
 @keyframes fadeIn{from{opacity:0}}@keyframes fadeOut{to{opacity:0}}
 @keyframes matIn{from{opacity:0;transform:scale(.9);filter:blur(8px)}}@keyframes matOut{to{opacity:0;transform:scale(.96);filter:blur(4px)}}
 .pm{background:rgba(5,20,13,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fadeIn .3s var(--out)}
@@ -284,3 +284,37 @@ header.s::before{background:rgba(7,24,15,.58);-webkit-backdrop-filter:blur(22px)
 @media (prefers-reduced-motion:reduce){.pb,.lb.o .ph,.lb.o .smc{animation:none}}
 @media (prefers-reduced-transparency:reduce){header.s::before,.hn,nav,.pm,.lb{-webkit-backdrop-filter:none;backdrop-filter:none}header.s::before,nav{background:#07180f}.hn{background:#0b2e1f}.pm{background:rgba(5,20,13,.96)}.lb{background:rgba(0,0,0,.95)}}
 @media (prefers-contrast:more){.hn,.evn{background:#07180f;border-color:#fff}.card,.nt-card{border-color:#5b6760}}
+
+/* ===== Polimento (impeccable) ===== */
+/* menu: links principais visíveis no desktop; secundários só no menu lateral */
+@media (min-width:1100px){.nx{display:none}nav ul{gap:20px}.hdcta{margin-left:0;white-space:nowrap}}
+.hdcta{white-space:nowrap}
+.hb svg{display:block;margin:auto}
+/* cabeçalho: vidro quase opaco para manter contraste sobre seções claras */
+header.s::before{background:rgba(7,24,15,.88)}
+/* rótulos decorativos removidos; data do evento como informação */
+.evt-meta{font:600 1rem var(--bd);color:var(--gold);margin:0 0 14px;font-variant-numeric:tabular-nums}
+/* cards sem barra lateral: borda completa e marcador à frente */
+.cat .card{border-top:1px solid var(--line);transition:transform .5s var(--spring),box-shadow .25s,border-color .25s}
+.cat .card h3{color:var(--g2)}
+@media (hover:hover){.cat .card:hover{border-color:var(--g3)}}
+.int .card{border-left:1px solid rgba(255,255,255,.12);border-color:rgba(227,181,60,.32);display:flex;gap:12px;align-items:center}
+.int .card::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.rc .card{border-left:1px solid rgba(255,255,255,.12);border-color:rgba(227,181,60,.32)}
+.evn{border-left:1px solid rgba(255,255,255,.16)}
+/* grade de turmas: 5 cards numa linha em telas largas */
+.cat{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+/* contato: ícones em traço único */
+.ic2{width:26px;height:26px;flex:none;color:var(--g3)}
+.cta-wa{margin-top:22px;font-weight:500;display:inline-flex;align-items:center;gap:10px}
+.cta-wa .ic{width:24px;height:24px;background:#fff;border-radius:50%;padding:3px}
+/* tipografia */
+h1,h2,h3{text-wrap:balance}.lead,.card p{text-wrap:pretty}
+.sch td,.evt-meta,.nt-d{font-variant-numeric:tabular-nums}
+/* superfícies do navegador */
+::selection{background:var(--gold);color:#1a1405}
+html{scrollbar-color:var(--g2) var(--bg)}
+.cat .card{padding:26px 22px}.cat .card h3{font-size:1.3rem}
+/* menu lateral (celular): botão cabe na largura e WhatsApp flutuante não o cobre */
+.mcta .btn{display:flex;width:100%;padding:14px 12px;font-size:.82rem;text-align:center}
+body:has(nav.o) .fw{opacity:0;pointer-events:none}
